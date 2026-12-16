@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Opening Claude</title>
+<style>body{margin:0;font:17px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;background:#f4f3f1;color:#1d1d1b}
+main{max-width:420px;padding:24px;text-align:center}a{display:inline-block;margin-top:12px;padding:12px 20px;background:#1d1d1b;color:#fff;text-decoration:none}</style></head>
+<body><main><p id="m">Opening your chat in the Claude app…</p><a id="go" href="#" hidden>Open in Claude</a></main>
+<script>{
+const id=location.hash.slice(1),m=document.getElementById('m'),go=document.getElementById('go');
+if(/^local_[A-Za-z0-9-]{1,64}$/.test(id)){const u='claude://claude.ai/epitaxy/'+id;go.href=u;go.hidden=false;location.href=u;
+  setTimeout(()=>{m.textContent='If the Claude app did not open, tap the button. This only works on the computer where the chat lives.'},1500)}
+else m.textContent='This link is missing a chat id.';
+}</script></body></html>
